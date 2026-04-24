@@ -1,0 +1,15 @@
+[Unit]
+Description=llama.cpp server
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/nextcloud-rag
+ExecStart=/opt/nextcloud-rag/start_llama_server.sh
+Restart=always
+RestartSec=3
+StandardOutput=append:/opt/nextcloud-rag/logs/llama-server.log
+StandardError=append:/opt/nextcloud-rag/logs/llama-server.log
+
+[Install]
+WantedBy=multi-user.target

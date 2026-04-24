@@ -1,0 +1,19 @@
+version: 1.3.5
+cache: true
+endpoints:
+  custom:
+    - name: "local-rag"
+      apiKey: "${RAG_GATEWAY_API_KEY}"
+      baseURL: "${RAG_GATEWAY_BASE_URL}"
+      models:
+        default:
+          - "local-rag"
+        fetch: false
+      titleConvo: false
+      summarize: false
+      modelDisplayLabel: "Local Global RAG"
+      dropParams:
+        - stop
+interface:
+  modelSelect: true
+  parameters: true

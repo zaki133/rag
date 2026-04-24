@@ -1,0 +1,17 @@
+[Unit]
+Description=OpenAI-compatible local RAG gateway for LibreChat
+After=network.target llama-server.service
+Wants=llama-server.service
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/nextcloud-rag
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/nextcloud-rag/.venv/bin/uvicorn gateway_app:app --host 0.0.0.0 --port 8090
+Restart=always
+RestartSec=3
+StandardOutput=append:/opt/nextcloud-rag/logs/gateway.log
+StandardError=append:/opt/nextcloud-rag/logs/gateway.log
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,11 @@
+[Unit]
+Description=Nextcloud incremental sync and index refresh
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/nextcloud-rag
+ExecStart=/opt/nextcloud-rag/run_sync_and_index.sh
+StandardOutput=append:/opt/nextcloud-rag/logs/sync.log
+StandardError=append:/opt/nextcloud-rag/logs/sync.log
